@@ -1,0 +1,97 @@
+
+{% extends "base.html" %}
+
+{% block title %}KrishiMitra AI | Dashboard{% endblock %}
+
+{% block head %}
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<link rel="stylesheet"
+      href="{{ url_for('static', filename='css/style.css') }}">
+
+{% endblock %}
+
+
+{% block content %}
+
+<!-- DASHBOARD HEADER -->
+<nav class="navbar bg-white shadow-sm rounded p-3 mb-4">
+    <h4>Farmer Dashboard</h4>
+    <span>Welcome to KrishiMitra AI 👋</span>
+</nav>
+
+
+<!-- WELCOME SECTION -->
+<div class="welcome">
+
+    <h2>Smart Farming Starts Here! 🌾</h2>
+
+    <p>
+        AI-powered crop disease detection and smart farming assistance.
+    </p>
+
+    <a href="{{ url_for('detection') }}" class="btn btn-success">
+        Scan Your Crop
+    </a>
+
+</div>
+
+
+<!-- DASHBOARD CARDS -->
+<div class="row g-4 mt-2">
+
+    <div class="col-md-4">
+        <div class="dashboard-card">
+            <h5>🔍 Disease Detection</h5>
+            <p>Identify crop diseases using an image.</p>
+            <a href="{{ url_for('detection') }}">Explore →</a>
+        </div>
+    </div>
+
+
+    <div class="col-md-4">
+        <div class="dashboard-card">
+            <h5>💊 Treatment Guide</h5>
+            <p>Get treatment and prevention suggestions.</p>
+            <a href="{{ url_for('treatment') }}">Explore →</a>
+        </div>
+    </div>
+
+
+    <div class="col-md-4">
+        <div class="dashboard-card">
+            <h5>🌤 Weather Updates</h5>
+            <p>Check weather information for farming.</p>
+            <a href="{{ url_for('weather') }}">Explore →</a>
+        </div>
+    </div>
+
+
+    <div class="col-md-4">
+        <div class="dashboard-card">
+            <h5>🤖 AI Assistant</h5>
+            <p>Ask farming-related questions.</p>
+            <a href="{{ url_for('chatbot') }}">Explore →</a>
+        </div>
+    </div>
+
+
+    <div class="col-md-4">
+        <div class="dashboard-card">
+            <h5>📋 Scan History</h5>
+            <p>View your previous crop scans.</p>
+            <a href="{{ url_for('history') }}">Explore →</a>
+        </div>
+    </div>
+
+</div>
+
+{% endblock %}
+
+
+{% block scripts %}
+
+<script src="{{ url_for('static', filename='js/script.js') }}"></script>
+
+{% endblock %}

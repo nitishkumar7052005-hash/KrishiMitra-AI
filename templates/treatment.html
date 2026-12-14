@@ -1,0 +1,136 @@
+
+{% extends "base.html" %}
+
+{% block title %}Disease Treatment | KrishiMitra AI{% endblock %}
+
+{% block head %}
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<link rel="stylesheet"
+      href="{{ url_for('static', filename='css/style.css') }}">
+
+{% endblock %}
+
+{% block content %}
+
+<div class="container py-4">
+
+    <!-- PAGE HEADER -->
+    <div class="mb-4">
+
+        <h2 class="fw-bold text-success">
+            🌿 Disease Treatment & Prevention
+        </h2>
+
+        <p class="text-muted">
+            Get treatment and prevention guidance for your crop.
+        </p>
+
+    </div>
+
+    <!-- DISEASE SELECTION -->
+    <div class="card shadow-sm p-4 mt-4 border-0">
+
+        <h5 class="mb-3 fw-bold">
+            🔍 Select Detected Disease
+        </h5>
+
+        <form method="GET" action="{{ url_for('treatment') }}">
+
+            <select name="disease" class="form-select mb-3" required>
+
+                <option value="">Choose Disease</option>
+
+                <option value="Tomato___healthy">Tomato Healthy</option>
+                <option value="Tomato___Early_blight">Tomato Early Blight</option>
+                <option value="Tomato___Late_blight">Tomato Late Blight</option>
+                <option value="Tomato___Bacterial_spot">Tomato Bacterial Spot</option>
+                <option value="Tomato___Leaf_Mold">Tomato Leaf Mold</option>
+                <option value="Tomato___Septoria_leaf_spot">Tomato Septoria Leaf Spot</option>
+                <option value="Tomato___Spider_mites_Two_spotted_spider_mite">Tomato Spider Mites</option>
+                <option value="Tomato__Target_Spot">Tomato Target Spot</option>
+                <option value="Tomato__Tomato_mosaic_virus">Tomato Mosaic Virus</option>
+                <option value="Tomato__Tomato_YellowLeaf__Curl_Virus">Tomato Yellow Leaf Curl Virus</option>
+
+                <option value="Potato___healthy">Potato Healthy</option>
+                <option value="Potato___Early_blight">Potato Early Blight</option>
+                <option value="Potato___Late_blight">Potato Late Blight</option>
+
+                <option value="Pepper__bell___healthy">Pepper Healthy</option>
+                <option value="Pepper__bell___Bacterial_spot">Pepper Bacterial Spot</option>
+
+            </select>
+
+            <button type="submit" class="btn btn-success px-4">
+                Get Recommendations
+            </button>
+
+        </form>
+
+    </div>
+
+    <!-- TREATMENT RECOMMENDATIONS -->
+    {% if recommendations %}
+
+    <div class="card shadow-sm p-4 mt-4 border-0">
+
+        <h4 class="text-success fw-bold">
+            🌱 {{ disease.replace("_", " ") }}
+        </h4>
+
+        <p class="fw-semibold">
+            Status: {{ recommendations.status }}
+        </p>
+
+        <hr>
+
+        <h5 class="text-success">
+            💊 Treatment Suggestions
+        </h5>
+
+        <ul class="mb-3">
+            {% for item in recommendations.treatment %}
+                <li class="mb-2">{{ item }}</li>
+            {% endfor %}
+        </ul>
+
+        <hr>
+
+        <h5 class="text-success">
+            🍃 Organic Remedies
+        </h5>
+
+        <ul class="mb-3">
+            {% for item in recommendations.organic %}
+                <li class="mb-2">{{ item }}</li>
+            {% endfor %}
+        </ul>
+
+        <hr>
+
+        <h5 class="text-success">
+            🛡️ Prevention Tips
+        </h5>
+
+        <ul class="mb-0">
+            {% for item in recommendations.prevention %}
+                <li class="mb-2">{{ item }}</li>
+            {% endfor %}
+        </ul>
+
+    </div>
+
+    {% endif %}
+
+    <!-- IMPORTANT NOTICE -->
+    <div class="alert alert-warning mt-4">
+        <strong>Important:</strong>
+        These are general recommendations.
+        Confirm the disease and consult a local agricultural expert
+        before applying any chemical treatment.
+    </div>
+
+</div>
+
+{% endblock %}

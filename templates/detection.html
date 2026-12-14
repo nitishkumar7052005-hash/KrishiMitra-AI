@@ -1,0 +1,155 @@
+
+{% extends "base.html" %}
+
+{% block title %}Crop Disease Detection | KrishiMitra AI{% endblock %}
+
+{% block head %}
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<link rel="stylesheet"
+      href="{{ url_for('static', filename='css/style.css') }}">
+
+{% endblock %}
+
+
+{% block content %}
+
+<div class="container py-4">
+
+    <div class="mb-4">
+
+       
+        <h2 class="fw-bold">🌱 Crop Disease Detection</h2>
+
+        <p class="text-muted">
+            Detect crop diseases using camera or upload a leaf photo.
+        </p>
+
+    </div>
+
+
+    <div class="row g-4">
+
+        <!-- CAMERA SECTION -->
+        <div class="col-md-6">
+
+            <div class="card shadow-sm p-4 h-100">
+
+                <h4 class="text-success mb-3">
+                    📷 Scan Using Camera
+                </h4>
+
+                <video id="cameraPreview"
+                       autoplay
+                       playsinline
+                       class="w-100 rounded mb-3"
+                       style="background:#222; min-height:220px; display:none;">
+                </video>
+
+                <canvas id="captureCanvas" style="display:none;"></canvas>
+
+                <div class="d-flex flex-wrap gap-2">
+
+                    <button type="button"
+                            id="startCamera"
+                            class="btn btn-success">
+                        Open Camera
+                    </button>
+
+                    <button type="button"
+                            id="scanLeaf"
+                            class="btn btn-primary"
+                            disabled>
+                        Scan Leaf
+                    </button>
+
+                    <button type="button"
+                            id="stopCamera"
+                            class="btn btn-danger"
+                            disabled>
+                        Stop Camera
+                    </button>
+
+                </div>
+
+                <p id="cameraMessage" class="text-muted mt-3">
+                    Click Open Camera to start.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <!-- PHOTO UPLOAD SECTION -->
+        <div class="col-md-6">
+
+            <div class="card shadow-sm p-4 h-100">
+
+                <h4 class="text-success mb-3">
+                    🖼️ Upload Leaf Photo
+                </h4>
+
+                <input type="file"
+                       id="imageInput"
+                       class="form-control mb-3"
+                       accept="image/png,image/jpeg,image/jpg">
+
+                <img id="imagePreview"
+                     class="img-fluid rounded mb-3"
+                     style="display:none; max-height:250px; object-fit:contain;"
+                     alt="Selected crop leaf">
+
+                <p class="text-muted">
+                    Select a clear photo of the crop leaf.
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- COMMON AI DETECTION BUTTON -->
+    <div class="card shadow-sm p-4 mt-4 text-center">
+
+        <h4 class="fw-bold">AI Disease Analysis</h4>
+
+        <p class="text-muted">
+            Scan using camera or select a photo, then analyze.
+        </p>
+
+        <button type="button"
+                id="analyzeImage"
+                class="btn btn-success btn-lg"
+                disabled>
+            🔍 Analyze Crop
+        </button>
+
+        <p id="message" class="mt-3 text-muted">
+            Waiting for an image...
+        </p>
+
+        <div id="resultBox"
+             class="alert alert-success mt-3"
+             style="display:none;">
+
+            <h5>Detection Result</h5>
+            <div id="diseaseResult"></div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}
+
+
+{% block scripts %}
+
+<script src="{{ url_for('static', filename='js/script.js') }}"></script>
+
+{% endblock %}
